@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#0a0c0f">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="m" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f2f5f8"/>
+        <stop offset="0.28" stop-color="#c2cbd3"/>
+        <stop offset="0.55" stop-color="#646d75"/>
+        <stop offset="0.78" stop-color="#9ba5ad"/>
+        <stop offset="1" stop-color="#e6ecf1"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="#0a0c0f"/>
+    <line x1="380" y1="400" x2="600" y2="400" stroke="#5fa8e6" stroke-width="6"/>
+    <line x1="600" y1="400" x2="820" y2="400" stroke="#5fa8e6" stroke-width="6"/>
+    <circle cx="380" cy="400" r="34" fill="url(#m)"/>
+    <circle cx="820" cy="400" r="34" fill="url(#m)"/>
+    <circle cx="600" cy="400" r="52" fill="url(#m)"/>
+    <circle cx="600" cy="400" r="18" fill="#5fa8e6"/>
+    <text x="600" y="560" font-family="Sora, system-ui, sans-serif" font-size="86" font-weight="800" fill="url(#m)" text-anchor="middle" letter-spacing="-3">Grafo</text>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#000;overflow:hidden;cursor:none;}
+  </style>
+</helmet>
+<div style="position:fixed; inset:0; background:#000;">
+  <x-import component="Stage" from="./animations.jsx"
+    width="{{ W }}" height="{{ H }}" duration="{{ DUR }}" background="{{ BG }}"
+    persistKey="grafo-fs" autoplay="{{ TRUE }}"
+    hint-size="100%,100%">
+    <x-import component="GrafoScenes" from="./Grafo.scenes.jsx" hint-size="100%,100%"></x-import>
+  </x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const hideBar = () => {
+      const root = [...document.querySelectorAll('div')].find(d =>
+        d.style && d.style.position === 'absolute' &&
+        d.style.flexDirection === 'column' &&
+        (d.style.inset === '0px' || d.style.inset === '0'));
+      if (root && root.children.length >= 2) {
+        const bar = root.lastElementChild;
+        bar.style.display = 'none';
+        root.firstElementChild.style.flex = '1 1 100%';
+        window.dispatchEvent(new Event('resize'));
+      }
+    };
+    [120, 400, 900, 1600].forEach(ms => setTimeout(hideBar, ms));
+    // click anywhere -> true browser fullscreen
+    const goFs = () => {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+    };
+    document.addEventListener('click', goFs);
+  }
+  renderVals() {
+    return { W: 1920, H: 1080, DUR: 62, BG: '#0a0c0f', TRUE: true };
+  }
+}
+</script>
+</body>
+</html>

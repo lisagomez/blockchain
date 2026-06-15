@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titaniumorphism · Design System</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--surface-page);background-attachment:fixed;color:var(--text-hi);font-family:var(--font-body);min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;opacity:.05;background:var(--brushed);pointer-events:none}
+  body::after{content:"";position:fixed;inset:0;background:var(--vignette);pointer-events:none}
+  .wrap{position:relative;max-width:1180px;margin:0 auto;padding:92px 40px 120px}
+  .chrome{position:fixed;left:40px;top:30px;display:flex;align-items:center;gap:11px;opacity:.6;z-index:2}
+  .dia{width:13px;height:13px;transform:rotate(45deg);background:var(--metal);border-radius:2px;box-shadow:var(--shadow-metal)}
+  .wm{font-family:var(--font-mono);font-size:13px;letter-spacing:.34em;color:var(--text-steel);text-transform:uppercase}
+  .kick{font-family:var(--font-mono);font-size:16px;letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--text-steel)}
+  h1{margin:14px 0 0;font-family:var(--font-display);font-weight:800;font-size:96px;line-height:.96;letter-spacing:var(--track-tight);
+    background-image:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))}
+  .lede{margin:22px 0 0;max-width:680px;font-size:21px;line-height:1.5;color:var(--text)}
+  .lede .acc{color:var(--accent)}.lede .met{background-image:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .rule{height:1px;margin:54px 0 40px;background:linear-gradient(90deg,var(--text-steel),transparent)}
+  .sec{font-family:var(--font-mono);font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-steel);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  a.card{display:block;text-decoration:none;padding:24px;border-radius:var(--r-lg);background:var(--glass-fill);
+    border:1px solid var(--glass-border);box-shadow:var(--shadow-glass);transition:transform .25s var(--ease-out),border-color .25s,background .25s}
+  a.card:hover{transform:translateY(-4px);border-color:var(--accent-line);background:var(--glass-fill-2)}
+  .card .t{font-family:var(--font-display);font-weight:600;font-size:22px;color:var(--text-hi)}
+  .card .d{margin-top:8px;font-size:15px;color:var(--text-steel);line-height:1.45}
+  .card .go{margin-top:16px;font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .swatches{display:flex;gap:0;border-radius:var(--r-md);overflow:hidden;margin-top:50px;border:1px solid var(--hairline)}
+  .swatches i{flex:1;height:54px}
+  .meta{margin-top:64px;font-family:var(--font-mono);font-size:13px;color:var(--text-dim);letter-spacing:.04em;line-height:1.8}
+  .meta b{color:var(--text-steel);font-weight:500}
+</style></head>
+<body>
+  <div class="chrome"><div class="dia"></div><div class="wm">Grafo</div></div>
+  <div class="wrap">
+    <div class="kick">Sistema de diseño · presentaciones</div>
+    <h1>Titaniumorphism</h1>
+    <p class="lede">Lenguaje visual para presentaciones y piezas en movimiento de tecnología fiscal: titanio cepillado flotando en grafito casi negro, unido por un <span class="acc">grafo luminoso</span>. Un solo acento azul para la verdad, ámbar solo para el riesgo, y la <span class="met">evidencia en monoespaciado</span>.</p>
+
+    <div class="swatches">
+      <i style="background:var(--bg-0)"></i><i style="background:var(--bg-2)"></i>
+      <i style="background:var(--metal)"></i><i style="background:var(--accent)"></i>
+      <i style="background:var(--accent-hi)"></i><i style="background:var(--risk)"></i>
+      <i style="background:var(--text-steel)"></i>
+    </div>
+
+    <div class="rule"></div>
+
+    <p class="sec">Guías</p>
+    <div class="grid">
+      <a class="card" href="readme.md"><div class="t">readme.md</div><div class="d">Fundamentos completos: contenido, visual, motion e iconografía.</div><div class="go">Leer →</div></a>
+      <a class="card" href="SKILL.md"><div class="t">SKILL.md</div><div class="d">Manifiesto del skill: cuándo y cómo aplicar el sistema.</div><div class="go">Leer →</div></a>
+      <a class="card" href="styles.css"><div class="t">styles.css + tokens</div><div class="d">Todos los tokens como variables CSS. Enlaza este archivo.</div><div class="go">Ver →</div></a>
+    </div>
+
+    <p class="sec" style="margin-top:46px">Plantillas de slide · 1280×720</p>
+    <div class="grid">
+      <a class="card" href="slides/TitleSlide.html"><div class="t">Title</div><div class="d">Wordmark metálico, kicker y tagline sobre constelación.</div><div class="go">Abrir →</div></a>
+      <a class="card" href="slides/StatSlide.html"><div class="t">Stat / Impacto</div><div class="d">Tres KPIs metálicos con subrayado de acento.</div><div class="go">Abrir →</div></a>
+      <a class="card" href="slides/LineageSlide.html"><div class="t">Lineage</div><div class="d">La cadena del grafo con badge "vigente" y source_version.</div><div class="go">Abrir →</div></a>
+      <a class="card" href="slides/ClosingSlide.html"><div class="t">Closing</div><div class="d">Línea de→a, wordmark y CTA.</div><div class="go">Abrir →</div></a>
+    </div>
+
+    <p class="sec" style="margin-top:46px">Componentes</p>
+    <div class="grid">
+      <a class="card" href="components/presentation/presentation.card.html"><div class="t">Primitivas de presentación</div><div class="d">MetalHeading · Kicker · GlassChip · KPIStat · MetalNode.</div><div class="go">Ver →</div></a>
+      <a class="card" href="Grafo — Video.dc.html"><div class="t">Grafo — Video</div><div class="d">Implementación de referencia en movimiento (62 s, 6 escenas).</div><div class="go">Reproducir →</div></a>
+    </div>
+
+    <div class="meta">
+      <b>Cómo empezar:</b> enlaza <b>styles.css</b> → copia una plantilla de <b>slides/</b> o compón con <b>components/presentation/</b>.<br>
+      <b>Regla de oro:</b> un solo acento (azul = verdad · ámbar = problema). Metal es gradiente, no color. Evidencia en mono. El grafo es el hilo conductor.
+    </div>
+  </div>
+</body></html>
